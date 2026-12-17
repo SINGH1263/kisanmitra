@@ -1,0 +1,29 @@
+{
+  "finetune_job_id": "3be5d3fe-5e43-422d-8983-9c510ed9b17d",
+  "training_experiment_id": "4dc8a128-7b9c-45ba-a91f-b2aa6a0aa02f",
+  "original_model_name": "Qwen/Qwen3.5-2B",
+  "trained_model_name": "adaption_kisan_mitra_farmer_advisory",
+  "training_method": "sft",
+  "training_type": "lora",
+  "data_format": "chat",
+  "hyperparams": {
+    "lora": true,
+    "lora_r": 48,
+    "n_evals": 5,
+    "n_epochs": 4,
+    "batch_size": "max",
+    "lora_alpha": 96,
+    "lora_dropout": 0.05,
+    "min_lr_ratio": 0.1,
+    "warmup_ratio": 0.05,
+    "weight_decay": 0.01,
+    "learning_rate": 0.0001,
+    "max_grad_norm": 1,
+    "base_model_size": "2B",
+    "train_on_inputs": false,
+    "training_method": "sft",
+    "lr_scheduler_type": "cosine",
+    "scheduler_num_cycles": 0.5,
+    "lora_trainable_modules": "k_proj,up_proj,o_proj,q_proj,down_proj,v_proj,gate_proj"
+  }
+}
