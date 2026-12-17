@@ -1,14 +1,10 @@
 """Run KisanMitra locally.
 
 Usage: python inference.py "your farming question"
-Set BASE_MODEL and ADAPTER below (or via env vars) after training.
+BASE_MODEL and ADAPTER can be overridden with environment variables.
 """
 import os
 import sys
-
-import torch
-from peft import PeftModel
-from transformers import AutoModelForCausalLM, AutoTokenizer
 
 BASE_MODEL = os.environ.get("BASE_MODEL", "Qwen/Qwen3.5-2B")
 ADAPTER = os.environ.get("ADAPTER", "ERASER778123/kisanmitra")
@@ -23,6 +19,11 @@ SYSTEM = (
 
 
 def main() -> None:
+    # Heavy imports live here so prepare_data.py can import SYSTEM without torch.
+    import torch
+    from peft import PeftModel
+    from transformers import AutoModelForCausalLM, AutoTokenizer
+
     question = " ".join(sys.argv[1:]) or "Tamatar ke patte murjha rahe hain, kya karu?"
     tok = AutoTokenizer.from_pretrained(ADAPTER)
     model = AutoModelForCausalLM.from_pretrained(
