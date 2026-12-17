@@ -42,11 +42,13 @@ Built for the **Adaptive Intelligence Challenge** with [Adaption](https://adapti
 
 | | |
 |---|---|
-| Data | `kisan_mitra_farmer_advisory`, 1,000 synthetic instruction pairs (Adaption Adaptive Data, Invent) |
-| Method | Supervised fine-tuning with LoRA, recipe selected by Adaption AutoScientist |
-| Evaluation | AutoScientist win rate vs base model: WIN_RATE |
+| Seed data | `kisan_mitra_farmer_advisory`, 1,000 synthetic instruction pairs (Adaption Adaptive Data, Invent) |
+| Training data | 19,994 rows after AutoScientist domain and diversity augmentation |
+| Base model | Qwen/Qwen3.5-2B |
+| Method | SFT with LoRA (r=48, alpha=96, dropout 0.05, all attention and MLP projections), 4 epochs, lr 1e-4 with cosine schedule; recipe found by Adaption AutoScientist |
+| Result | **+73.6% gain** over the base model, as reported by AutoScientist evaluation |
 
-Dataset on Kaggle: KAGGLE_URL
+Dataset on Kaggle: https://www.kaggle.com/datasets/prashant778123/kisanmitra-indian-farmer-advisory-instructions
 
 ## Usage
 

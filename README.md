@@ -25,8 +25,8 @@ Crop selection by season (kharif/rabi/zaid), soil health and fertilizer (NPK, ur
 
 ## Links
 
-- Hugging Face model: `https://huggingface.co/ERASER778123/kisanmitra`
-- Kaggle dataset: `KAGGLE_URL`
+- Hugging Face model: https://huggingface.co/ERASER778123/kisanmitra
+- Kaggle dataset: https://www.kaggle.com/datasets/prashant778123/kisanmitra-indian-farmer-advisory-instructions
 
 ## Quick start
 
